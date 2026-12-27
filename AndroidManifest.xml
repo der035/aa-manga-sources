@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="eu.kanade.tachiyomi.extension.zh.aapeppercarrot"
+    android:versionCode="1"
+    android:versionName="1.4.1">
+
+    <uses-feature android:name="tachiyomi.extension" />
+    <uses-sdk
+        android:minSdkVersion="23"
+        android:targetSdkVersion="28" />
+
+    <application
+        android:label="Tachiyomi: AA 小辣椒与萝卜头"
+        android:allowBackup="false" android:icon="@mipmap/ic_launcher">
+        <meta-data
+            android:name="tachiyomi.extension.class"
+            android:value="eu.kanade.tachiyomi.extension.zh.aapeppercarrot.PepperCarrot" />
+        <meta-data
+            android:name="tachiyomi.extension.nsfw"
+            android:value="0" />
+    </application>
+</manifest>
