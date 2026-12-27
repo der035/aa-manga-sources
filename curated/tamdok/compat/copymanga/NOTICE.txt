@@ -1,0 +1,8 @@
+Copy Manga (zh.copymanga) — Tamdok compatibility repack.
+Original source copyright 2025 Aidoku community source contributors.
+Original source: https://github.com/Aidoku-Community/sources/tree/main/sources/zh.copymanga
+Original distributed package: https://aidoku-community.github.io/sources/sources/zh.copymanga-v24.aix
+Licensed here under MIT (included).
+Changes: packages original WASM unmodified; exposes the original first manifest URL as an explicit string default in settings and changes source manifest version 24 to 25.
+For Tamdok-specific use only. This is not an upstream release; matching upstream releases may share version 25. Keep source identity unchanged; never add a second Copy Manga entry, change endpoints, or use this compatibility repack in Aidoku/Exia.
+No claim of tested reading, downloads, availability, or access to any particular comic. Respect source access controls and authorizations.

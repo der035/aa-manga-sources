@@ -1,8 +1,10 @@
 """Build the fixed Tamdok registry from original packages; no comic content hosted."""
-import argparse, json, pathlib, urllib.parse, urllib.request
+import argparse, json, pathlib, urllib.parse, urllib.request, zipfile
 ROOT=pathlib.Path(__file__).resolve().parent.parent
 COMMUNITY='https://tamdok-mangareader.github.io/sources-community/index.min.json'
 AIX=ROOT/'curated/aidoku/index.min.json'
+BASE='https://raw.githubusercontent.com/der035/aa-manga-sources/main/curated/tamdok/'
+COPY_FIXED='zh.copymanga-v25-tamdok-compat.aix'
 def load(file):
     if file:return json.loads(pathlib.Path(file).read_text())
     with urllib.request.urlopen(COMMUNITY,timeout=15) as r:return json.load(r)
@@ -20,7 +22,15 @@ def build(community):
     # Keep the original W AIX id; never silently replace it with a new native id.
     add(aidoku['zh.wmanhua'])
     add(next(s for s in community['sources'] if s['id']=='en.mangadex.tamdok'),COMMUNITY)
-    for id in ('zh.baozimanhua','zh.copymanga'):add(aidoku[id])
+    add(aidoku['zh.baozimanhua'])
+    # Compatibility fork: only the original v24 payload, with a url default.
+    # Stop on upstream changes, rather than silently overwrite the fork.
+    copy=dict(aidoku['zh.copymanga']);assert copy['version']==24
+    with zipfile.ZipFile(ROOT/'curated/tamdok/sources'/COPY_FIXED) as z:
+        info=json.loads(z.read('Payload/source.json'))['info']
+        assert info['id']==copy['id'] and info['version']==25
+    copy.update(version=25,downloadURL=BASE+'sources/'+COPY_FIXED,iconURL=BASE+'icons/zh.copymanga-v25.png')
+    add(copy)
     out=ROOT/'curated/tamdok';out.mkdir(parents=True,exist_ok=True)
     content=json.dumps({'name':'AA 中文漫画 · Tamdok','sources':rows},ensure_ascii=False,separators=(',',':'))+'\n'
     (out/'index.min.json').write_text(content);(out/'index.json').write_text(content)

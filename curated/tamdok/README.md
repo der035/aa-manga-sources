@@ -2,11 +2,12 @@
 
 Fixed registry: `https://raw.githubusercontent.com/der035/aa-manga-sources/main/curated/tamdok/index.min.json`.
 
-Tamdok supports native `.tamdok` sources and best-effort Aidoku `.aix` compatibility; see [Tamdok documentation](https://github.com/Tamdok-MangaReader/Tamdok#sources). This registry is deliberately small, free-access candidates only. It references the original source files rather than redistributing or signing them. All IDs are preserved.
+Tamdok supports native `.tamdok` sources and best-effort Aidoku `.aix` compatibility; see [Tamdok documentation](https://github.com/Tamdok-MangaReader/Tamdok#sources). This registry is deliberately small, free-access candidates only. It normally references original source files. A documented Tamdok-only compatibility package is provided for Copy Manga. All IDs are preserved.
 
 - **W漫畫** — original 0BlueYan0 MIT-licensed Aidoku source v2, public catalog and chapter metadata responded HTTP 200 on the user's computer. An independent ordinary-network test encountered 403, so no new native package is published and runtime stability remains unconfirmed.
 - **MangaDex** — original Tamdok Community native JS v4; package ZIP, manifest ID/version, and public Chinese-language catalog metadata verified. A limited backup source for Chinese Korean titles.
-- **包子漫畫 / 拷貝漫畫** — original Aidoku Community AIX sources. Exia loading recovery was user-confirmed; Tamdok's WASM compatibility has not been verified on the phone. Optional candidates.
+- **包子漫畫** — original Aidoku Community AIX; the on-device reader returned No pages, so the active routing correction is under test.
+- **拷貝漫畫** — Tamdok-only v25 compatibility repack of upstream AIX v24: explicitly initializes original `url` default `https://www.copy5000.com`. Identical WASM, existing settings and source ID; actual Tamdok settings parser accepts the added string. See `compat/copymanga/NOTICE.txt`; licensed MIT. This is not an upstream release. Upstream v25 may collide; future updates require explicit reconciliation. Native phone reading remains unverified. Other client indexes still use upstream v24.
 
 No paid-first source, login bypass, challenge bypass, comic files, or user credentials are included. Follow site terms and read content you are authorised to access. Actual download speed, availability, and watermarks in Tamdok require on-device testing. Do not automatically replace installed source IDs or remove existing downloads.
 
