@@ -12,7 +12,8 @@
         "name": "AA 开放漫画·小辣椒与萝卜头",
         "lang": "zh",
         "id": "7596951528672753765",
-        "baseUrl": "https://www.peppercarrot.com"
+        "baseUrl": "https://www.peppercarrot.com",
+        "versionId": 1
       }
     ]
   }

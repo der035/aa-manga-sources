@@ -1,0 +1,9 @@
+{
+  "index_v2": "https://raw.githubusercontent.com/der035/aa-manga-sources/main/index.pb",
+  "meta": {
+    "name": "AA 开放漫画",
+    "shortName": "AA",
+    "website": "https://github.com/der035/aa-manga-sources",
+    "signingKeyFingerprint": "c4d2c0d36c0847d71a9e0f3bc9f9581a78e894686f859cc7c7afe7883afe3955"
+  }
+}
