@@ -6,6 +6,7 @@ AIX=ROOT/'curated/aidoku/index.min.json'
 BASE='https://raw.githubusercontent.com/der035/aa-manga-sources/main/curated/tamdok/'
 COPY_FIXED='zh.copymanga-v25-tamdok-compat.aix'
 BAOZI_NATIVE='zh.baozimanhua.tamdok-v1.tamdok'
+BAOZI_METADATA_FIXED='zh.baozimanhua-v8-tamdok-metadata.aix'
 def load(file):
     if file:return json.loads(pathlib.Path(file).read_text())
     with urllib.request.urlopen(COMMUNITY,timeout=15) as r:return json.load(r)
@@ -31,7 +32,14 @@ def build(community):
     with zipfile.ZipFile(ROOT/'curated/tamdok/sources'/BAOZI_NATIVE) as z:
         info=json.loads(z.read('Payload/source.json'))['info'];assert info['id']=='zh.baozimanhua.tamdok'
     add({'id':info['id'],'name':info['name'],'version':info['version'],'downloadURL':BASE+'sources/'+BAOZI_NATIVE,'languages':info['languages'],'contentRating':info['contentRating'],'baseURL':info['url'],'minAppVersion':info['minAppVersion']})
-    add(aidoku['zh.baozimanhua'])
+    # Tamdok compatibility fork of original v7 only; preserve source/chapter keys.
+    # Original Aidoku registry and original v7 URL remain unchanged.
+    baozi=dict(aidoku['zh.baozimanhua']);assert baozi['version']==7
+    with zipfile.ZipFile(ROOT/'curated/tamdok/sources'/BAOZI_METADATA_FIXED) as z:
+        info=json.loads(z.read('Payload/source.json'))['info']
+        assert info['id']==baozi['id'] and info['version']==8
+    baozi.update(version=8,downloadURL=BASE+'sources/'+BAOZI_METADATA_FIXED)
+    add(baozi)
     # Compatibility fork: only the original v24 payload, with a url default.
     # Stop on upstream changes, rather than silently overwrite the fork.
     copy=dict(aidoku['zh.copymanga']);assert copy['version']==24
