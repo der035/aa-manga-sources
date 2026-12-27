@@ -23,6 +23,10 @@ def build(community):
     # Keep the original W AIX id; never silently replace it with a new native id.
     add(aidoku['zh.wmanhua'])
     add(next(s for s in community['sources'] if s['id']=='en.mangadex.tamdok'),COMMUNITY)
+    # Original native Taiwan WEBTOON catalog; keep its upstream ID and package URLs.
+    webtoon=next(s for s in community['sources'] if s['id']=='multi.webtoon.tamdok')
+    assert 'zh-Hant' in webtoon['languages'] and webtoon['contentRating']==0
+    add(webtoon,COMMUNITY)
     # Keep original AIX for existing libraries; add a clearly named optional native test with distinct source ID.
     with zipfile.ZipFile(ROOT/'curated/tamdok/sources'/BAOZI_NATIVE) as z:
         info=json.loads(z.read('Payload/source.json'))['info'];assert info['id']=='zh.baozimanhua.tamdok'
