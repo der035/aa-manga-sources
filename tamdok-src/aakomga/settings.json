@@ -1,0 +1,1 @@
+[{"type":"group","title":"私人書庫","items":[{"type":"text","id":"serverUrl","title":"Server URL","default":""},{"type":"text","id":"apiKey","title":"API Key","default":""}]}]

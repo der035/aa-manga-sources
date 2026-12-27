@@ -7,6 +7,7 @@ BASE='https://raw.githubusercontent.com/der035/aa-manga-sources/main/curated/tam
 COPY_FIXED='zh.copymanga-v25-tamdok-compat.aix'
 BAOZI_NATIVE='zh.baozimanhua.tamdok-v1.tamdok'
 BAOZI_METADATA_FIXED='zh.baozimanhua-v8-tamdok-metadata.aix'
+AA_KOMGA_NATIVE='server.aakomga.tamdok-v1.tamdok'
 def load(file):
     if file:return json.loads(pathlib.Path(file).read_text())
     with urllib.request.urlopen(COMMUNITY,timeout=15) as r:return json.load(r)
@@ -48,6 +49,13 @@ def build(community):
         assert info['id']==copy['id'] and info['version']==25
     copy.update(version=25,downloadURL=BASE+'sources/'+COPY_FIXED,iconURL=BASE+'icons/zh.copymanga-v25.png')
     add(copy)
+    # Independent native authenticated reader for user-configured private Komga.
+    # No address or credential is embedded in its manifest.
+    with zipfile.ZipFile(ROOT/'curated/tamdok/sources'/AA_KOMGA_NATIVE) as z:
+        manifest=json.loads(z.read('Payload/source.json'));info=manifest['info']
+        assert info['id']=='server.aakomga.tamdok' and info['version']==1
+        assert all(item.get('default')=='' for group in manifest['settings'] for item in group['items'])
+    add({'id':info['id'],'name':info['name'],'version':info['version'],'iconURL':BASE+'icons/server.aakomga.tamdok-v1.png','downloadURL':BASE+'sources/'+AA_KOMGA_NATIVE,'languages':info['languages'],'contentRating':info['contentRating'],'baseURL':info['url'],'minAppVersion':info['minAppVersion']})
     out=ROOT/'curated/tamdok';out.mkdir(parents=True,exist_ok=True)
     content=json.dumps({'name':'AA 中文漫画 · Tamdok','sources':rows},ensure_ascii=False,separators=(',',':'))+'\n'
     (out/'index.min.json').write_text(content);(out/'index.json').write_text(content)
