@@ -1,0 +1,41 @@
+name: Build Baozi metadata compatibility candidate
+on:
+  push:
+    branches: [candidate/baozi-metadata-v8]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: "1.99.0"
+          targets: wasm32-unknown-unknown
+      - name: Build candidate from original locked dependencies
+        working-directory: candidate-baozi-aix
+        run: |
+          python3 test_metadata_fixture.py
+          cargo build --locked --release --target wasm32-unknown-unknown --jobs 2
+      - name: Package candidate only (no publication)
+        run: |
+          python3 - <<'PY'
+          import json,pathlib,zipfile
+          p=pathlib.Path('candidate-baozi-aix')
+          out=pathlib.Path('candidate-artifact');out.mkdir()
+          info=json.loads((p/'res/source.json').read_text())['info']
+          assert info['id']=='zh.baozimanhua' and info['version']==8
+          wasm=p/'target/wasm32-unknown-unknown/release/baozimanhua.wasm'
+          assert wasm.read_bytes()[:4]==b'\x00asm'
+          with zipfile.ZipFile(out/'zh.baozimanhua-v8-metadata-candidate.aix','w',zipfile.ZIP_DEFLATED) as z:
+              z.write(wasm,'Payload/main.wasm')
+              for name in ('source.json','filters.json','icon.png'):
+                  z.write(p/'res'/name,'Payload/'+name)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: baozi-metadata-v8-candidate
+          path: candidate-artifact/
+          retention-days: 1
