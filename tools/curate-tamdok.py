@@ -5,6 +5,7 @@ COMMUNITY='https://tamdok-mangareader.github.io/sources-community/index.min.json
 AIX=ROOT/'curated/aidoku/index.min.json'
 BASE='https://raw.githubusercontent.com/der035/aa-manga-sources/main/curated/tamdok/'
 COPY_FIXED='zh.copymanga-v25-tamdok-compat.aix'
+BAOZI_NATIVE='zh.baozimanhua.tamdok-v1.tamdok'
 def load(file):
     if file:return json.loads(pathlib.Path(file).read_text())
     with urllib.request.urlopen(COMMUNITY,timeout=15) as r:return json.load(r)
@@ -22,6 +23,10 @@ def build(community):
     # Keep the original W AIX id; never silently replace it with a new native id.
     add(aidoku['zh.wmanhua'])
     add(next(s for s in community['sources'] if s['id']=='en.mangadex.tamdok'),COMMUNITY)
+    # Keep original AIX for existing libraries; add a clearly named optional native test with distinct source ID.
+    with zipfile.ZipFile(ROOT/'curated/tamdok/sources'/BAOZI_NATIVE) as z:
+        info=json.loads(z.read('Payload/source.json'))['info'];assert info['id']=='zh.baozimanhua.tamdok'
+    add({'id':info['id'],'name':info['name'],'version':info['version'],'downloadURL':BASE+'sources/'+BAOZI_NATIVE,'languages':info['languages'],'contentRating':info['contentRating'],'baseURL':info['url'],'minAppVersion':info['minAppVersion']})
     add(aidoku['zh.baozimanhua'])
     # Compatibility fork: only the original v24 payload, with a url default.
     # Stop on upstream changes, rather than silently overwrite the fork.

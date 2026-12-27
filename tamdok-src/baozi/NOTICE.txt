@@ -1,0 +1,6 @@
+Native Tamdok adaptation of publicly documented HTML selectors in
+https://github.com/Aidoku-Community/sources/tree/main/sources/zh.baozimanhua
+MIT license (Aidoku community contributors); see LICENSE-MIT.
+New ID zh.baozimanhua.tamdok, version 1, no migration from zh.baozimanhua.
+No URL rewriting or alternate mirror selection. Normal chapter href only.
+No image downloads during validation; fixture for authorized/placeholder content.

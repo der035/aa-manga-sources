@@ -1,0 +1,1 @@
+{"home": {"status": 200, "cards": 108, "posters": 108, "h3": 108, "covers": 108}, "search": {"status": 200, "cards": 10, "posters": 10, "h3": 10}, "detail": {"status": 200, "chapters": 357, "ordinary_href": 357, "title_present": true, "tags": 3}, "error": "HTTPError"}
