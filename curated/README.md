@@ -31,3 +31,7 @@ Added original Keiyoushi BiliManga 1.6.20 (source ID 7289707411592168382), disti
 ## 2026-12-28 sequential candidate testing
 
 Added original Keiyoushi Guazimanhua 1.6.8 (source ID 9103931521355991619) as a device-test candidate. Normal public popular/latest directories returned HTTP 200 with 36 cards each; public searches matched both user representative titles. JAR CMS signature and 102 file digests passed with the unchanged upstream signer. This is metadata/package verification only; actual chapters, reading and offline download are not claimed verified. All nine existing sources remain unchanged.
+
+## 2026-12-28 Baozi variant testing
+
+Added original Keiyoushi Baozi Manhua 1.6.35, source ID 5724751873601868259, as a separate candidate alongside GoDa 1.6.40. JAR CMS and 141 file digests verified. Default mirror returned 403; other declared public mirror front pages were reachable, but actual reading/CDN remains unverified. Five independent legacy AIX packages were appended to Tamdok for user-requested comparative testing. Each original archive passed ZIP, source ID/version and WASM header validation; no claim of runtime compatibility or reading. Existing IDs unchanged. Same-ID different signer/version packages (including G站 v4/v9) are kept in the audit rather than overwritten. Exia unchanged.

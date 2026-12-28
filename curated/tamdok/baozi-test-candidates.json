@@ -1,0 +1,62 @@
+[
+  {
+    "id": "zh.baozimh1",
+    "name": "包子漫画1",
+    "version": 5,
+    "iconURL": "https://raw.githubusercontent.com/suiyuran/aidoku-zh-sources/main/public/icons/zh.baozimh1-v5.png",
+    "downloadURL": "https://raw.githubusercontent.com/suiyuran/aidoku-zh-sources/main/public/sources/zh.baozimh1-v5.aix",
+    "languages": [
+      "zh"
+    ],
+    "contentRating": 0,
+    "baseURL": "https://www.baozimh.com"
+  },
+  {
+    "id": "zh.baozimh2",
+    "name": "包子漫画2",
+    "version": 6,
+    "iconURL": "https://raw.githubusercontent.com/suiyuran/aidoku-zh-sources/main/public/icons/zh.baozimh2-v6.png",
+    "downloadURL": "https://raw.githubusercontent.com/suiyuran/aidoku-zh-sources/main/public/sources/zh.baozimh2-v6.aix",
+    "languages": [
+      "zh"
+    ],
+    "contentRating": 0,
+    "baseURL": "https://baozimh.org"
+  },
+  {
+    "id": "zh.mangadockbaozimhapp",
+    "name": "包子漫画.app",
+    "version": 3,
+    "iconURL": "https://raw.githubusercontent.com/dddinmx/MangaDock-extensions/main/aidoku/icons/zh.mangadockbaozimhapp-v3.png",
+    "downloadURL": "https://raw.githubusercontent.com/dddinmx/MangaDock-extensions/main/aidoku/sources/zh.mangadockbaozimhapp-v3.aix",
+    "languages": [
+      "zh"
+    ],
+    "contentRating": 0,
+    "baseURL": "https://appcn.baozimh.com"
+  },
+  {
+    "id": "zh.mangadockbaozimhorg",
+    "name": "包子漫画.org",
+    "version": 2,
+    "iconURL": "https://raw.githubusercontent.com/dddinmx/MangaDock-extensions/main/aidoku/icons/zh.mangadockbaozimhorg-v2.png",
+    "downloadURL": "https://raw.githubusercontent.com/dddinmx/MangaDock-extensions/main/aidoku/sources/zh.mangadockbaozimhorg-v2.aix",
+    "languages": [
+      "zh"
+    ],
+    "contentRating": 0,
+    "baseURL": "https://baozimh.org"
+  },
+  {
+    "id": "zh.godamanga2",
+    "name": "G站漫畫 (new-zh)",
+    "version": 1,
+    "iconURL": "https://0blueyan0.github.io/aidoku-new-zh-sources/icons/zh.godamanga2-v1.png",
+    "downloadURL": "https://0blueyan0.github.io/aidoku-new-zh-sources/sources/zh.godamanga2-v1.aix",
+    "languages": [
+      "zh"
+    ],
+    "contentRating": 1,
+    "minAppVersion": "0.7.1"
+  }
+]

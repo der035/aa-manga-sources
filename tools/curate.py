@@ -6,7 +6,7 @@ ROOT=pathlib.Path(__file__).resolve().parent.parent
 M_URL='https://raw.githubusercontent.com/keiyoushi/extensions/repo/index.json'
 A_URL='https://aidoku-community.github.io/sources/index.min.json'
 N_URL='https://0blueyan0.github.io/aidoku-new-zh-sources/index.min.json'
-M_IDS={'eu.kanade.tachiyomi.extension.zh.guazimanhua','eu.kanade.tachiyomi.extension.zh.bilimanga','eu.kanade.tachiyomi.extension.zh.baozimhorg','eu.kanade.tachiyomi.extension.zh.dongmanmanhua','eu.kanade.tachiyomi.extension.all.komga','eu.kanade.tachiyomi.extension.all.webtoons','eu.kanade.tachiyomi.extension.zh.mangabz','eu.kanade.tachiyomi.extension.zh.wmanhua','eu.kanade.tachiyomi.extension.all.mangadex','eu.kanade.tachiyomi.extension.zh.mh160'}
+M_IDS={'eu.kanade.tachiyomi.extension.zh.baozimanhua','eu.kanade.tachiyomi.extension.zh.guazimanhua','eu.kanade.tachiyomi.extension.zh.bilimanga','eu.kanade.tachiyomi.extension.zh.baozimhorg','eu.kanade.tachiyomi.extension.zh.dongmanmanhua','eu.kanade.tachiyomi.extension.all.komga','eu.kanade.tachiyomi.extension.all.webtoons','eu.kanade.tachiyomi.extension.zh.mangabz','eu.kanade.tachiyomi.extension.zh.wmanhua','eu.kanade.tachiyomi.extension.all.mangadex','eu.kanade.tachiyomi.extension.zh.mh160'}
 A_IDS={'multi.webtoon','zh.baozimanhua','zh.copymanga','zh.mangabz','multi.mangadex'}
 N_IDS={'zh.wmanhua'}
 # Only source packages whose public homepage was reachable on 2026-12-27.
