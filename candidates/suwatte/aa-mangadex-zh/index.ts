@@ -64,14 +64,14 @@ function filename(v:unknown):string {
 }
 
 export default class Target {
-  static info:SourceInfo={id:"zh-hans.aamangadex",name:"AA MangaDex 中文候选",version:1.01,minSupportedAppVersion:"7.2.0",website:WEB,languages:["zh-Hans","zh-Hant"],rating:ContentRating.EVERYONE};
+  static info:SourceInfo={id:"zh-hans.aamangadex",name:"AA MangaDex 中文（韩漫优先）",version:1.01,minSupportedAppVersion:"7.2.0",website:WEB,languages:["zh-Hans","zh-Hant"],rating:ContentRating.EVERYONE};
   private api=new HttpClient({timeout:12000,retries:0,rateLimit:{permits:2,period:1},validateStatus:()=>true});
   private reporter=new HttpClient({timeout:3500,retries:0,maxRedirects:0,validateStatus:()=>true});
   readonly client=createImageClient(url=>/^https:\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:mangadex\.org|mangadex\.network)(?::(?:443|8443))?\/data\/[a-f0-9]{32,64}\/[a-zA-Z0-9_-]+\.(?:jpg|jpeg|png|webp|gif|avif)$/i.test(url),
     event=>console.log(JSON.stringify({source:Target.info.id,...event})),async(url,event)=>{
       // Ordinary first-party network reliability reporting per API contract; no reading-history log upload.
       if(!/^https:\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)*\.mangadex\.network(?::(?:443|8443))?\//i.test(url))return;
-      try{const r=await this.reporter.post("https://api.mangadex.network/report", JSON.stringify({url,success:event.result==="ok",cached:!!event.cached,bytes:event.count??0,duration:event.elapsed_ms??0}),{headers:{"Content-Type":"application/json"}});console.log(JSON.stringify({source:Target.info.id,stage:"cdn_report",status:r.status,result:r.ok?"ok":"error"}));}
+      try{const r=await this.reporter.post("https://api.mangadex.network/report", JSON.stringify({url,success:event.result==="ok",cached:event.result==="ok"&&!!event.cached,bytes:event.result==="ok"?(event.count??0):0,duration:event.elapsed_ms??0}),{headers:{"Content-Type":"application/json"}});console.log(JSON.stringify({source:Target.info.id,stage:"cdn_report",status:r.status,result:r.ok?"ok":"error"}));}
       catch{console.log(JSON.stringify({source:Target.info.id,stage:"cdn_report",result:"error",reason:"network"}));}
     });
   getConfiguration(){return {useClientForImageRequests:true};}
