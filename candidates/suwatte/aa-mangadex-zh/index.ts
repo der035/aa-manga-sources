@@ -1,6 +1,8 @@
+"use httpclient";
+import {createImageClient} from "../../../suwatte-src/image-observer";
 import { ContentRating, ContentStatus, ContentType, ReadingMode } from "@suwatte/toolchain/types";
 import type { SourceInfo, SearchRequest, ItemListRequest, PagedItemList, Content, Chapter, ChapterPage, NetworkRequestConfig, NetworkResponse } from "@suwatte/toolchain/types";
-declare const NetworkClient: new () => { get(url:string, config?:NetworkRequestConfig):Promise<NetworkResponse> };
+
 
 const API="https://api.mangadex.org";
 const WEB="https://mangadex.org";
@@ -52,8 +54,7 @@ function safeServer(v:unknown):string {
   // Restrict delivery to HTTPS MangaDex-operated domains. Reject credentials, paths and IPs.
   const m=/^https:\/\/([a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:mangadex\.network|mangadex\.org))(?::(443|8443))?\/?$/i.exec(s);
   if(!m)throw new Failure("unsafe_server");
-  // Official API requires a report for every image on community CDN. Until the host can report actual image outcomes, only accept officially assigned mangadex.org URLs. Never substitute a different CDN.
-  if(!m[1].endsWith(".mangadex.org"))throw new Failure("cdn_reporting_unavailable");
+  // Community CDN is enabled in this isolated candidate only with the source-owned image observer; report actual image outcomes to the official MangaDex endpoint.
   return s.replace(/\/$/,"");
 }
 function filename(v:unknown):string {
@@ -63,8 +64,17 @@ function filename(v:unknown):string {
 }
 
 export default class Target {
-  static info:SourceInfo={id:"zh-hans.aamangadex",name:"AA MangaDex 中文候选",version:1.0,website:WEB,languages:["zh-Hans","zh-Hant"],rating:ContentRating.EVERYONE};
-  private client=new NetworkClient();
+  static info:SourceInfo={id:"zh-hans.aamangadex",name:"AA MangaDex 中文候选",version:1.01,minSupportedAppVersion:"7.2.0",website:WEB,languages:["zh-Hans","zh-Hant"],rating:ContentRating.EVERYONE};
+  private api=new HttpClient({timeout:12000,retries:0,rateLimit:{permits:2,period:1},validateStatus:()=>true});
+  private reporter=new HttpClient({timeout:3500,retries:0,maxRedirects:0,validateStatus:()=>true});
+  readonly client=createImageClient(url=>/^https:\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:mangadex\.org|mangadex\.network)(?::(?:443|8443))?\/data\/[a-f0-9]{32,64}\/[a-zA-Z0-9_-]+\.(?:jpg|jpeg|png|webp|gif|avif)$/i.test(url),
+    event=>console.log(JSON.stringify({source:Target.info.id,...event})),async(url,event)=>{
+      // Ordinary first-party network reliability reporting per API contract; no reading-history log upload.
+      if(!/^https:\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)*\.mangadex\.network(?::(?:443|8443))?\//i.test(url))return;
+      try{const r=await this.reporter.post("https://api.mangadex.network/report", JSON.stringify({url,success:event.result==="ok",cached:!!event.cached,bytes:event.count??0,duration:event.elapsed_ms??0}),{headers:{"Content-Type":"application/json"}});console.log(JSON.stringify({source:Target.info.id,stage:"cdn_report",status:r.status,result:r.ok?"ok":"error"}));}
+      catch{console.log(JSON.stringify({source:Target.info.id,stage:"cdn_report",result:"error",reason:"network"}));}
+    });
+  getConfiguration(){return {useClientForImageRequests:true};}
   private async stage<T>(stage:string,fn:()=>Promise<T>):Promise<T>{
     const start=Date.now();
     try {
@@ -79,13 +89,13 @@ export default class Target {
     }
   }
   private async get(path:string,params:[string,string][]=[]):Promise<Obj>{
-    let r:NetworkResponse;
+    let r:import("@suwatte/toolchain/types").HttpResponse;
     try {
-      r=await this.client.get(API+path+(params.length?"?"+query(params):""),{timeout:12000,maxRetries:0,validateStatus:()=>true});
+      r=await this.api.get(API+path+(params.length?"?"+query(params):""));
     }catch{throw new Failure("network");}
     if(r.status!==200)throw new Failure("http",r.status);
     let body:Obj;
-    try{body=obj(JSON.parse(r.data));}catch{throw new Failure("invalid_json",r.status);}
+    try{body=obj(await r.json());}catch{throw new Failure("invalid_json",r.status);}
     if(body.result!=="ok")throw new Failure("invalid_response",r.status);
     return body;
   }

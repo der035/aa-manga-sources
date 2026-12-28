@@ -16,3 +16,6 @@ Build/test:
 node mangadex-test.cjs
 ./node_modules/.bin/suwatte build -f build/mangadex-catalog
 ```
+
+## v1.01 transport follow-up
+Official Suwatte HttpClient docs: https://www.suwatte.app/developers/networking/. Candidate uses a separate API client, source-owned image client, and distinct official MangaDex community CDN report client. HTTPS allowed hosts and exact image path are validated; no CDN substitution. Reports contain the documented URL, observed success, cache status, bytes and duration solely to the official MangaDex reporting endpoint. No unrelated diagnostic upload. Actual response/transport failure reporting is executed by the observed request method; iOS host dispatch to that method is still unverified. Mock tests cover 200, 403, 429, invalid MIME, network socket failure, report exact-once, no report for official CDN, no content URL in local logs. Actual official metadata via SDK v1.01: 22 Korean titles, one title 3 Chinese chapters, first chapter 5 page descriptors; no body downloaded. Companion open-licensed phone test `zh-hans.aapeppercarrot.netdiag` checks whether the app genuinely calls the observed method. Keep this candidate out of the active subscription until confirmed. Do not mistake response-only interception for complete reporting support.

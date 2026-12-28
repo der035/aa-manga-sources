@@ -7,14 +7,14 @@ const id="11111111-1111-1111-1111-111111111111", cid="22222222-2222-2222-2222-22
 const m={id,type:"manga",attributes:{title:{en:"English"},altTitles:[{zh:"中文名"}],contentRating:"safe",availableTranslatedLanguages:["zh"],originalLanguage:"ko"},relationships:[{type:"cover_art",attributes:{fileName:"cover.jpg"}}]};
 const c={id:cid,type:"chapter",attributes:{isUnavailable:false,pages:2,translatedLanguage:"zh",chapter:"1"},relationships:[{type:"manga",id},{type:"scanlation_group",attributes:{name:"Group"}}]};
 let calls=[],handler,logs=[];
-class MockClient{async get(url,config){calls.push({url,config});assert.equal(config.maxRetries,0);assert(url.startsWith("https://api.mangadex.org/"));return handler(new URL(url));}}
+class MockClient{constructor(){this.interceptors={response:{use:()=>{}},request:{use:()=>{}}}}async get(url,config){calls.push({url,config});assert(url.startsWith("https://api.mangadex.org/"));const r=handler(new URL(url));return {...r,json:async()=>JSON.parse(r.data)};}}
 const ok=(data,total)=>({status:200,data:JSON.stringify({result:"ok",data,total})});
 const normal=u=>u.pathname==="/manga"?ok([m],1):u.pathname==="/manga/"+id?ok(m):u.pathname.endsWith("/feed")?ok([c],1):u.pathname==="/chapter/"+cid?ok(c):
  {status:200,data:JSON.stringify({result:"ok",baseUrl:"https://uploads.mangadex.org",chapter:{hash:"a".repeat(32),data:["01.jpg","02.jpg"]}})};
 const original=console.log;console.log=(s)=>logs.push(s);
 (async()=>{
  handler=normal;
- const raw=emulate(Target,{globals:{NetworkClient:MockClient}});
+ const raw=emulate(Target,{globals:{HttpClient:MockClient}});
  const source=wrapDelegateWithValidation(raw,Target.info.id);
  const search=await source.getSearchResults({query:"中文"},1);
  assert.equal(search.items[0].title,"中文名");
@@ -27,7 +27,7 @@ const original=console.log;console.log=(s)=>logs.push(s);
  assert.equal((await source.getContent(id)).title,"中文名");
  assert.equal((await source.getChapters(id))[0].number,1);
  assert.equal((await source.getChapterPages(id,cid)).length,2);assert(calls.at(-2).url.endsWith("/chapter/"+cid));
- handler=u=>u.pathname==="/chapter/"+cid?ok(c):{status:200,data:JSON.stringify({result:"ok",baseUrl:"https://node.mangadex.network",chapter:{hash:"a".repeat(32),data:["01.jpg"]}})};await assert.rejects(raw.getChapterPages(id,cid),/cdn_reporting_unavailable/);
+ handler=u=>u.pathname==="/chapter/"+cid?ok(c):{status:200,data:JSON.stringify({result:"ok",baseUrl:"https://node.mangadex.network",chapter:{hash:"a".repeat(32),data:["01.jpg"]}})};assert.equal((await raw.getChapterPages(id,cid)).length,1);
  handler=()=>ok([null,{...m,attributes:{...m.attributes,contentRating:"pornographic"}},{...m,attributes:{...m.attributes,availableTranslatedLanguages:["en"]}}],3);
  assert.equal((await raw.getSearchResults({},1)).items.length,0);
  handler=()=>ok([{...c,relationships:[{type:"manga",id:"wrong"}]},{...c,attributes:{...c.attributes,externalUrl:"https://example.org"}},{...c,attributes:{...c.attributes,state:"rejected"}},{...c,attributes:{...c.attributes,translatedLanguage:"en"}}],4);
