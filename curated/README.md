@@ -27,3 +27,7 @@ Not promoted to the active index: Baozi standard v1.6.35 returned HTTP 403 at it
 ## 2026-12-28 BiliManga candidate
 
 Added original Keiyoushi BiliManga 1.6.20 (source ID 7289707411592168382), distinct from the legacy 1.4.6 APK. The user confirmed that no legacy Bili library or downloads need preserving. The normal public catalog returned HTTP 200 from two network environments, with 93 chapter elements; the upstream parser matches the catalog structure. JAR signature and all 163 file digests verified; original signer matches the repository. Device reading and downloads are not yet verified. Existing eight packages and all other source IDs remain unchanged.
+
+## 2026-12-28 sequential candidate testing
+
+Added original Keiyoushi Guazimanhua 1.6.8 (source ID 9103931521355991619) as a device-test candidate. Normal public popular/latest directories returned HTTP 200 with 36 cards each; public searches matched both user representative titles. JAR CMS signature and 102 file digests passed with the unchanged upstream signer. This is metadata/package verification only; actual chapters, reading and offline download are not claimed verified. All nine existing sources remain unchanged.
