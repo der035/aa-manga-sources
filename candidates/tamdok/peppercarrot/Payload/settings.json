@@ -1,0 +1,1 @@
+[{"type":"group","title":"诊断（默认关闭）","items":[{"type":"switch","id":"diagnostics","title":"启用本地诊断","default":false}]}]
