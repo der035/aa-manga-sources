@@ -17,3 +17,9 @@ This is an independently curated metadata index, not a new mirror of comic conte
 ## 2026-12-27 wide discovery pass, active Tachimanga catalog only
 
 Added the original Keiyoushi Manhua160 1.6.4 as an optional candidate: ordinary website responses HTTP 200 for the public title pages of Omniscient Reader and Murim Login and a public reader page; no login or payment markers in those samples. Original APK/JAR both returned HTTP 200. The site can have incomplete/outdated catalogs (Omniscient Reader listing duplicates another candidate and appeared stale), so this is not an assertion of fast or complete offline reading. Avoid adding duplicate same-catalog mirrors. Exia is frozen and retained for existing libraries; `--mihon-only` updates Tachimanga without modifying its old Aidoku list.
+
+## 2026-12-28 focused Baozi / Kala / Copy review
+
+Added original Keiyoushi GoDa / Baozi.org v1.6.40, stable source ID 774030471139699415: ordinary public homepage and popular catalog responded HTTP 200 with 18 title cards; upstream APK/JAR downloads returned HTTP 200 and valid ZIP containers, original signing fingerprint unchanged. This is catalog/package validation, not a claim of full chapter reading or offline download. Keep existing sources/data, and use only authorized content.
+
+Not promoted to the active index: Baozi standard v1.6.35 returned HTTP 403 at its default homepage; Kala MangaDock v1.4.2 returned a Cloudflare access restriction at its declared site; Copy Manga Keiyoushi v1.6.3 homepage reachable but its declared public catalog API returned zero popular, latest and search results. Recent third-party CopyManga v1.6.90 and Baozi+ v1.6.9 publish APK only, with no verified Tachimanga JAR and different repository identity; not merged. Existing Tamdok Baozi and Copy compatibility IDs are preserved; no new verified native replacement.
