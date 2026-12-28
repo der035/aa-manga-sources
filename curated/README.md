@@ -35,3 +35,5 @@ Added original Keiyoushi Guazimanhua 1.6.8 (source ID 9103931521355991619) as a 
 ## 2026-12-28 Baozi variant testing
 
 Added original Keiyoushi Baozi Manhua 1.6.35, source ID 5724751873601868259, as a separate candidate alongside GoDa 1.6.40. JAR CMS and 141 file digests verified. Default mirror returned 403; other declared public mirror front pages were reachable, but actual reading/CDN remains unverified. Five independent legacy AIX packages were appended to Tamdok for user-requested comparative testing. Each original archive passed ZIP, source ID/version and WASM header validation; no claim of runtime compatibility or reading. Existing IDs unchanged. Same-ID different signer/version packages (including G站 v4/v9) are kept in the audit rather than overwritten. Exia unchanged.
+
+**Tamdok rollback, 2026-12-28 22:48:** User reported the app would not open after the five AIX candidates were listed. Restored the previous seven-entry registry byte-for-byte, preserving all existing source IDs and leaving the candidate manifest outside the live registry. Tachimanga remains unchanged. Device crash recovery is not yet confirmed.

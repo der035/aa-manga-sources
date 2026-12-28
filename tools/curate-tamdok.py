@@ -56,9 +56,6 @@ def build(community):
         assert info['id']=='server.aakomga.tamdok' and info['version']==1
         assert all(item.get('default')=='' for group in manifest['settings'] for item in group['items'])
     add({'id':info['id'],'name':info['name'],'version':info['version'],'iconURL':BASE+'icons/server.aakomga.tamdok-v1.png','downloadURL':BASE+'sources/'+AA_KOMGA_NATIVE,'languages':info['languages'],'contentRating':info['contentRating'],'baseURL':info['url'],'minAppVersion':info['minAppVersion']})
-    # Independent Baozi AIX candidates; same-ID variants remain outside the live registry.
-    for candidate in json.loads((ROOT/'curated/tamdok/baozi-test-candidates.json').read_text()):
-        add(candidate)
     out=ROOT/'curated/tamdok';out.mkdir(parents=True,exist_ok=True)
     content=json.dumps({'name':'AA 中文漫画 · Tamdok','sources':rows},ensure_ascii=False,separators=(',',':'))+'\n'
     (out/'index.min.json').write_text(content);(out/'index.json').write_text(content)
