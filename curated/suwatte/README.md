@@ -1,0 +1,4 @@
+# AA Suwatte native diagnostic test (v1)
+One standalone TypeScript source, built with official @suwatte/toolchain 1.3.0. Pepper & Carrot by David Revoy, CC BY 4.0; all content remains on the author's official site. No private addresses, credentials or comics hosted in this repository.
+Node emulator: search/listing/details/39 Chinese chapters/4 first-episode page descriptors validated; official cover and all 4 URLs returned HTTP 200 image/jpeg as of 2026-12-29 Beijing. Empty search returns a standard empty terminal list; the 1.3.0 strict schema incorrectly rejects empty lists, so that case was checked directly in the emulator. iPhone reading and offline download pending.
+Diagnostics print only stage, elapsed_ms, count/status and success/error. No private data logged. App: Settings > Advanced > Logs.
